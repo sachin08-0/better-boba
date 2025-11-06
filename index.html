@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Italian Kitchen — Recipes & Cooking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            --bg:#fff8f2;
+            --card:#ffffff;
+            --accent:#c0392b;
+            --muted:#6b6b6b;
+            --glass: rgba(255,255,255,0.6);
+            --radius:12px;
+            --shadow: 0 6px 18px rgba(0,0,0,0.08);
+        }
+        *{box-sizing:border-box}
+        body{
+            margin:0;
+            font-family:Roboto,system-ui,-apple-system,Segoe UI,Arial;
+            background:linear-gradient(180deg,var(--bg),#fff);
+            color:#222;
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+            line-height:1.5;
+        }
+        header{
+            padding:28px 20px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:16px;
+            position:sticky;
+            top:0;
+            background:rgba(255,248,242,0.85);
+            backdrop-filter: blur(6px);
+            border-bottom:1px solid rgba(0,0,0,0.04);
+            z-index:10;
+        }
+        .brand{
+            display:flex;align-items:center;gap:14px;
+        }
+        .logo{
+            width:54px;height:54px;border-radius:12px;background:linear-gradient(135deg,#ffecd2,#fcb69f);
+            box-shadow: var(--shadow);
+            display:flex;align-items:center;justify-content:center;color:#7b2d21;font-weight:700;font-size:20px;
+        }
+        h1{margin:0;font-size:18px}
+        p.lead{margin:0;color:var(--muted);font-size:13px}
+        .controls{display:flex;gap:12px;align-items:center}
+        .search{
+            padding:10px 12px;border-radius:999px;border:1px solid rgba(0,0,0,0.06);min-width:220px;
+            background:white;box-shadow:var(--shadow);
+        }
+        main{padding:28px 20px;max-width:1100px;margin:0 auto}
+        .hero{
+            display:grid;grid-template-columns:1fr 320px;gap:20px;margin-bottom:28px;align-items:center;
+        }
+        .hero-card{
+            background:linear-gradient(180deg,#fff,#fff8f2);
+            padding:28px;border-radius:var(--radius);box-shadow:var(--shadow);
+        }
+        .hero-card h2{margin-top:0}
+        .pill{display:inline-block;background:var(--accent);color:white;padding:6px 10px;border-radius:999px;font-weight:700;font-size:13px}
+        .stats{display:flex;gap:12px;margin-top:14px}
+        .stat{background:var(--glass);padding:10px;border-radius:10px;font-size:13px;color:var(--muted)}
+        .hero-photo{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);height:100%;display:flex;align-items:center;justify-content:center}
+        .hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+        .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+        .card{
+            background:var(--card);
+            border-radius:14px;
+            overflow:hidden;
+            box-shadow:var(--shadow);
+            display:flex;flex-direction:column;
+            transition:transform .18s ease,box-shadow .18s ease;
+            cursor:pointer;
+        }
+        .card:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(0,0,0,0.12)}
+        .card img{width:100%;height:150px;object-fit:cover;display:block}
+        .card-body{padding:14px;flex:1;display:flex;flex-direction:column;gap:8px}
+        .meta{color:var(--muted);font-size:13px}
+        .title{font-weight:700;margin:0;font-size:16px}
+        .badges{display:flex;gap:8px;flex-wrap:wrap}
+        .badge{background:#ffecec;color:#6b2b28;padding:6px 8px;border-radius:999px;font-size:12px}
+        footer{padding:28px 20px;text-align:center;color:var(--muted);font-size:13px}
+        /* Modal */
+        .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+        .modal{background:white;border-radius:16px;max-width:900px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,0.45)}
+        .modal-header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid rgba(0,0,0,0.05)}
+        .modal-body{padding:18px 20px}
+        .close{background:transparent;border:0;font-size:18px;cursor:pointer}
+        ul.ingredients{list-style:none;padding:0;margin:0}
+        ul.ingredients li{padding:6px 0;border-bottom:1px dashed #eee}
+        .steps{margin-top:12px}
+        @media (max-width:880px){
+            .hero{grid-template-columns:1fr}
+            .hero-photo{height:220px}
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand">
+            <div class="logo">IT</div>
+            <div>
+                <h1>Italian Kitchen</h1>
+                <p class="lead">Simple recipes, authentic flavors</p>
+            </div>
+        </div>
+        <div class="controls">
+            <input id="q" class="search" placeholder="Search recipes (e.g., pasta, dessert)" />
+            <button onclick="openModal(sampleRecipeId)" style="background:var(--accent);color:white;border:0;padding:10px 14px;border-radius:10px;cursor:pointer">Featured</button>
+        </div>
+    </header>
+
+    <main>
+        <div class="hero">
+            <div class="hero-card">
+                <span class="pill">Traditional · Easy</span>
+                <h2>Bring Italy into your kitchen</h2>
+                <p class="meta">Explore classic Italian dishes and step-by-step cooking guidance for home cooks.</p>
+                <div class="stats">
+                    <div class="stat"><strong id="recipeCount">0</strong> recipes</div>
+                    <div class="stat">Avg time: <strong>35 min</strong></div>
+                    <div class="stat">Vegetarian options available</div>
+                </div>
+            </div>
+            <div class="hero-photo" aria-hidden="true">
+                <img src="https://images.unsplash.com/photo-1512058564366-c9e3d78a6c46?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=bd0b9aebbeaa5d5a7b3003b8d3f9a8f9" alt="Italian meal on a table" />
+            </div>
+        </div>
+
+        <section>
+            <h3 style="margin:0 0 12px 0">Recipes</h3>
+            <div id="grid" class="grid" aria-live="polite"></div>
+        </section>
+
+        <section style="margin-top:26px">
+            <h3>Cooking Tips</h3>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
+                <div style="background:var(--card);padding:12px;border-radius:10px;min-width:200px;box-shadow:var(--shadow)">
+                    <strong>Salt your pasta water</strong>
+                    <div style="color:var(--muted);font-size:13px">It should taste like the sea — this seasons the pasta from the inside out.</div>
+                </div>
+                <div style="background:var(--card);padding:12px;border-radius:10px;min-width:200px;box-shadow:var(--shadow)">
+                    <strong>Use fresh ingredients</strong>
+                    <div style="color:var(--muted);font-size:13px">Olive oil, herbs, and good cheese make a big difference.</div>
+                </div>
+                <div style="background:var(--card);padding:12px;border-radius:10px;min-width:200px;box-shadow:var(--shadow)">
+                    <strong>Rest your dough</strong>
+                    <div style="color:var(--muted);font-size:13px">For pizza and pasta, resting develops flavor and texture.</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Built with care • Simple Italian cooking for every day
+    </footer>
+
+    <!-- Modal -->
+    <div id="backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal" role="document">
+            <div class="modal-header">
+                <div>
+                    <h3 id="modalTitle" style="margin:0"></h3>
+                    <div id="modalMeta" style="color:var(--muted);font-size:13px"></div>
+                </div>
+                <button class="close" id="closeBtn" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <img id="modalImage" src="" alt="" style="width:100%;height:260px;object-fit:cover;border-radius:10px;margin-bottom:12px">
+                <h4>Ingredients</h4>
+                <ul id="modalIngredients" class="ingredients"></ul>
+                <h4 style="margin-top:12px">Steps</h4>
+                <ol id="modalSteps" class="steps"></ol>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample recipes data
+        const recipes = [
+            {
+                id: "carbonara",
+                title: "Pasta alla Carbonara",
+                time: "25 min",
+                difficulty: "Medium",
+                photo: "https://images.unsplash.com/photo-1523986371872-9d3ba2e2f642?q=80&w=1200&auto=format&fit=crop",
+                tags: ["pasta","classic"],
+                ingredients: [
+                    "400g spaghetti",
+                    "150g guanciale or pancetta, diced",
+                    "3 large eggs",
+                    "80g Pecorino Romano, finely grated",
+                    "Freshly ground black pepper",
+                    "Salt for pasta water"
+                ],
+                steps: [
+                    "Bring salted water to a boil and cook spaghetti until al dente.",
+                    "Fry guanciale until crisp. Reserve some fat.",
+                    "Whisk eggs with Pecorino and plenty of pepper.",
+                    "Drain pasta, toss quickly with guanciale and fat off heat, then add egg-cheese mixture, stirring to create a creamy sauce.",
+                    "Serve immediately with extra cheese and pepper."
+                ]
+            },
+            {
+                id: "margherita",
+                title: "Pizza Margherita",
+                time: "1 hr (+rest)",
+                difficulty: "Easy",
+                photo: "https://images.unsplash.com/photo-1548365328-8f8a0f0b9e3d?q=80&w=1200&auto=format&fit=crop",
+                tags: ["pizza","vegetarian"],
+                ingredients: [
+                    "500g pizza dough (homemade or store-bought)",
+                    "200g crushed tomatoes",
+                    "200g fresh mozzarella, sliced",
+                    "Fresh basil leaves",
+                    "Olive oil, salt"
+                ],
+                steps: [
+                    "Preheat oven to highest setting (or use a pizza stone).",
+                    "Shape dough, spread crushed tomatoes, season with salt and a drizzle of olive oil.",
+                    "Top with mozzarella and bake until crust is blistered and cheese melted.",
+                    "Finish with fresh basil and a drizzle of extra virgin olive oil."
+                ]
+            },
+            {
+                id: "bruschetta",
+                title: "Tomato Bruschetta",
+                time: "10 min",
+                difficulty: "Very Easy",
+                photo: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1200&auto=format&fit=crop",
+                tags: ["starter","vegetarian"],
+                ingredients: [
+                    "1 baguette or rustic bread, sliced",
+                    "3 ripe tomatoes, diced",
+                    "2 cloves garlic, minced",
+                    "Fresh basil, chopped",
+                    "Olive oil, salt, pepper"
+                ],
+                steps: [
+                    "Toast bread slices until golden.",
+                    "Mix tomatoes, garlic, basil, olive oil, salt and pepper.",
+                    "Spoon tomato mixture onto toast and serve."
+                ]
+            },
+            {
+                id: "tiramisu",
+                title: "Classic Tiramisu",
+                time: "4 hr (+chill)",
+                difficulty: "Medium",
+                photo: "https://images.unsplash.com/photo-1604908812366-2a3f9e4bba7b?q=80&w=1200&auto=format&fit=crop",
+                tags: ["dessert"],
+                ingredients: [
+                    "3 large eggs, separated",
+                    "100g sugar",
+                    "250g mascarpone",
+                    "200g ladyfingers",
+                    "300ml strong coffee, cooled",
+                    "Cocoa powder"
+                ],
+                steps: [
+                    "Beat egg yolks with sugar, fold in mascarpone.",
+                    "Whisk egg whites to stiff peaks, fold into mascarpone mixture.",
+                    "Dip ladyfingers quickly in coffee and layer with cream.",
+                    "Chill for several hours. Dust with cocoa before serving."
+                ]
+            }
+        ];
+
+        const grid = document.getElementById('grid');
+        const q = document.getElementById('q');
+        const recipeCount = document.getElementById('recipeCount');
+        const backdrop = document.getElementById('backdrop');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalMeta = document.getElementById('modalMeta');
+        const modalImage = document.getElementById('modalImage');
+        const modalIngredients = document.getElementById('modalIngredients');
+        const modalSteps = document.getElementById('modalSteps');
+        const closeBtn = document.getElementById('closeBtn');
+
+        let sampleRecipeId = recipes[0].id;
+
+        function renderGrid(list){
+            grid.innerHTML = '';
+            list.forEach(r=>{
+                const card = document.createElement('article');
+                card.className = 'card';
+                card.tabIndex = 0;
+                card.innerHTML = `
+                    <img src="${r.photo}" alt="${r.title}">
+                    <div class="card-body">
+                        <div style="display:flex;justify-content:space-between;align-items:center">
+                            <h4 class="title">${r.title}</h4>
+                            <div class="meta">${r.time}</div>
+                        </div>
+                        <div class="meta">${r.difficulty}</div>
+                        <div class="badges" style="margin-top:auto">
+                            ${r.tags.map(t=>`<span class="badge">${t}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+                card.addEventListener('click',()=>openModal(r.id));
+                card.addEventListener('keypress', (e)=>{ if(e.key === 'Enter') openModal(r.id); });
+                grid.appendChild(card);
+            });
+            recipeCount.textContent = list.length;
+        }
+
+        function openModal(id){
+            const r = recipes.find(x=>x.id===id);
+            if(!r) return;
+            modalTitle.textContent = r.title;
+            modalMeta.textContent = `${r.time} • ${r.difficulty}`;
+            modalImage.src = r.photo;
+            modalImage.alt = r.title;
+            modalIngredients.innerHTML = r.ingredients.map(i=>`<li>${i}</li>`).join('');
+            modalSteps.innerHTML = r.steps.map(s=>`<li>${s}</li>`).join('');
+            backdrop.style.display = 'flex';
+            backdrop.setAttribute('aria-hidden','false');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(){
+            backdrop.style.display = 'none';
+            backdrop.setAttribute('aria-hidden','true');
+            document.body.style.overflow = '';
+        }
+
+        backdrop.addEventListener('click',(e)=>{
+            if(e.target===backdrop) closeModal();
+        });
+        closeBtn.addEventListener('click',closeModal);
+        document.addEventListener('keydown',(e)=>{ if(e.key==='Escape') closeModal(); });
+
+        // Search filter
+        q.addEventListener('input', ()=> {
+            const v = q.value.trim().toLowerCase();
+            const filtered = recipes.filter(r => {
+                return r.title.toLowerCase().includes(v) ||
+                             r.tags.join(' ').toLowerCase().includes(v) ||
+                             r.ingredients.join(' ').toLowerCase().includes(v);
+            });
+            renderGrid(filtered);
+        });
+
+        // Initial render
+        renderGrid(recipes);
+    </script>
+</body>
+</html></div>
